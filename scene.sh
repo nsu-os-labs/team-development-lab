@@ -3,8 +3,8 @@
 PIDFILE=/tmp/scene.pids
 
 launch() {
-    setsid bash -c 'printf "%s\n" "$">>"1"; shift; exec "$@"' \
-        scene "PIDFILE""@" >/dev/null 2>&1 &
+    setsid bash -c 'printf "%s\n" "$$" >> "$1"; shift; exec "$@"' \
+        scene "$PIDFILE" "$@" >/dev/null 2>&1 &
     sleep 0.1
 }
 
