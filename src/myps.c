@@ -5,7 +5,7 @@
 #include <unistd.h>
 #include <signal.h>
 
-
+#define VERSION "1.0.0"
 #define CMD_MAX 60
 
 
@@ -282,7 +282,10 @@ int make_tree(void) {
 
 
 int main(int argc, char* argv[]) {
-
+    if (argc == 2 && strcmp(argv[1], "--version") == 0) {
+        printf("myps %s\n", VERSION);
+        return 0;
+    }
 
     char *states = NULL;        /* фильтр по состояниям (-s) */
     int w_pid = -1;          /* фильтр по PID (-p) */
