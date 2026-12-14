@@ -5,9 +5,9 @@
 #include <unistd.h>
 #include <signal.h>
 
-
+#define VERSION "1.0.0"
 #define CMD_MAX 60
-
+#define USAGE "usage: %s [-s STATES] [-p PID] [-t] [-w SEC] [--version]\n"
 
 typedef struct {            
     int pid;
@@ -282,7 +282,10 @@ int make_tree(void) {
 
 
 int main(int argc, char* argv[]) {
-
+    if (argc == 2 && strcmp(argv[1], "--version") == 0) {
+        printf("myps %s\n", VERSION);
+        return 0;
+    }
 
     char *states = NULL;        /* фильтр по состояниям (-s) */
     int w_pid = -1;          /* фильтр по PID (-p) */
@@ -301,7 +304,7 @@ int main(int argc, char* argv[]) {
 
         case 'p':
             if (!is_number(optarg)) {
-                fprintf(stderr, "usage: %s [-s STATES] [-p PID] [-t] [-w SEC]\n", argv[0]);
+                fprintf(stderr, USAGE, argv[0]);    
                 return 2;
             }
             w_pid = atoi(optarg);
@@ -315,7 +318,7 @@ int main(int argc, char* argv[]) {
 
         case 'w':
             if (!is_number(optarg) || atoi(optarg) <= 0) {
-                fprintf(stderr, "usage: %s [-s STATES] [-p PID] [-t] [-w SEC]\n", argv[0]);
+                fprintf(stderr, USAGE, argv[0]);
                 return 2;
             }
             time = atoi(optarg);
@@ -323,7 +326,7 @@ int main(int argc, char* argv[]) {
 
 
         default:  
-            fprintf(stderr, "usage: %s [-s STATES] [-p PID] [-t] [-w SEC]\n", argv[0]);
+            fprintf(stderr, USAGE, argv[0]);
             return 2;
         }
     }

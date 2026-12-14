@@ -23,7 +23,7 @@ check() {
         echo "ok: $desc"
     fi
 }
-
+check "--version" 0 '^myps [0-9]+\.[0-9]+\.[0-9]+$' --version
 check "таблица: заголовок"        0 'PID +PPID +S +RSS\(KiB\) +NAME +CMD'
 check "таблица: итоговая строка"  0 '^Total: [0-9]+$'
 check "-p: свой процесс"          0 "^ *$$ " -p $$
