@@ -6,9 +6,9 @@
 #include <signal.h>
 
 #define VERSION "1.0.0"
-#define CMD_MAX 80
 #define USAGE "usage: %s [-s STATES] [-p PID] [-t] [-w SEC] [--version]\n"
 
+#define CMD_MAX 80
 typedef struct {            
     int pid;
     int ppid;
