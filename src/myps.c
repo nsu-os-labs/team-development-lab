@@ -129,7 +129,7 @@ int collect(char* states, int w_pid, int w_cmd, Process** out, int* out_count) {
     DIR* dir = opendir("/proc");
     if (dir == NULL) {
         fprintf(stderr, "невозможно получить доступ к директории\n");
-        return 0;
+        return 1;
     }
 
 
@@ -184,7 +184,7 @@ int collect(char* states, int w_pid, int w_cmd, Process** out, int* out_count) {
     if (w_pid != -1 && !found) {
         fprintf(stderr, "не существует процесса: %d\n", w_pid);
         free(list);
-        return 3;
+        return 0;
     }
 
 
