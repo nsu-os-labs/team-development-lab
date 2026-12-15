@@ -23,6 +23,7 @@ static volatile sig_atomic_t flag = 0;
 
 
 void on_signal (int sig) {
+    (void)sig;
     flag = 1;
 }
 
@@ -92,7 +93,7 @@ int read_cmdline(Process* p) {
    }
    
     if (n == 0) {
-        snprintf(p->cmd, sizeof(p->cmd), "[%s]", p->name);
+        snprintf(p->cmd, sizeof(p->cmd), "[%.*s]", CMD_MAX - 2, p->name);
         return 1;
     }
 
@@ -128,7 +129,7 @@ int collect(char* states, int w_pid, int w_cmd, Process** out, int* out_count) {
     DIR* dir = opendir("/proc");
     if (dir == NULL) {
         fprintf(stderr, "невозможно получить доступ к директории\n");
-        return 1;
+        return 0;
     }
 
 
