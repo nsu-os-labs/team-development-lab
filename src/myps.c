@@ -23,6 +23,7 @@ static volatile sig_atomic_t flag = 0;
 
 
 void on_signal (int sig) {
+    (void)sig;
     flag = 1;
 }
 
@@ -92,7 +93,7 @@ int read_cmdline(Process* p) {
    }
    
     if (n == 0) {
-        snprintf(p->cmd, sizeof(p->cmd), "[%s]", p->name);
+        snprintf(p->cmd, sizeof(p->cmd), "[%.*s]", CMD_MAX - 2, p->name);
         return 1;
     }
 
