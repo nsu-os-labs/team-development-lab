@@ -6,7 +6,7 @@
 #include <signal.h>
 
 #define VERSION "1.0.0"
-#define USAGE "usage: %s [-s STATES] [-p PID] [-t] [-w SEC] [--version]\n"
+#define USAGE "usage: %s [-s STATES] [-p PID] [-t] [-w SEC] [-h] [--version]\n"
 
 #define CMD_MAX 80
 typedef struct {            
@@ -296,7 +296,7 @@ int main(int argc, char* argv[]) {
 
 
                         //типо нужен opterr
-    while ((opt = getopt(argc, argv, "s:p:tw:")) != -1) {
+    while ((opt = getopt(argc, argv, "s:p:tw:h")) != -1) {
         switch (opt) {
         case 's':
             states = optarg;
@@ -324,6 +324,11 @@ int main(int argc, char* argv[]) {
             }
             time = atoi(optarg);
             break;
+
+
+        case 'h':
+            printf(USAGE, argv[0]);
+            return 0;
 
 
         default:  
