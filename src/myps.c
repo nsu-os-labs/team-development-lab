@@ -281,6 +281,20 @@ int make_tree(void) {
     return 0;
 }
 
+const char *get_state_name(char state) {
+    switch (state) {
+        case 'R':
+            return "Running";
+        case 'S':
+            return "Sleeping";
+        case 'T':
+            return "Stopped";
+        case 'Z':
+            return "Zombie";
+        default:
+            return "Unknown";
+    }
+}
 
 int main(int argc, char* argv[]) {
     if (argc == 2 && strcmp(argv[1], "--version") == 0) {
