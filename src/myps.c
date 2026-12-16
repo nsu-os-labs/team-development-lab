@@ -328,7 +328,7 @@ int main(int argc, char* argv[]) {
 
         case 'h':
             printf(USAGE, argv[0]);
-            return 0
+            return 0;
 
 
         default:  
