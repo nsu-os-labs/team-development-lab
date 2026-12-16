@@ -291,6 +291,14 @@ const char *get_state_name(char state) {
             return "Stopped";
         case 'Z':
             return "Zombie";
+        case 'D':
+            return "Uninterruptible sleep";
+        case 'I':
+            return "Idle";
+        case 't':
+            return "Tracing stop";
+        case 'X':
+            return "Dead";
         default:
             return "Unknown";
     }
