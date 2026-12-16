@@ -187,8 +187,8 @@ int collect(char* states, int w_pid, int w_cmd, Process** out, int* out_count) {
         return 3;
     }
 
-
-    qsort(list, count, sizeof(*list), sort);
+    if (count > 1)
+    	qsort(list, count, sizeof(*list), sort);
 
 
     *out = list;
